@@ -124,6 +124,26 @@ suite('bugs', () => {
 		assert.isTrue(false, 'bug fixed?');
 	});
 
+	test('https://github.com/Neovici/cosmoz-data-nav/issues/105', async () => {
+		const nav = await fixture(defaultsFixture),
+			requests = [];
+		nav.addEventListener('need-data', (event) =>
+			requests.push(event.detail.id),
+		);
+		nav._templatesObserver.flush();
+
+		// preload the second item
+		nav.items = ['0', '1'];
+		nav.setItemById('0', { id: '0' });
+		assert.include(requests, '1');
+
+		// switch to a list with a single item
+		nav.items = ['2'];
+		nav.setItemById('2', { id: '2' });
+		assert.include(requests, '2');
+		assert.notInclude(requests, undefined);
+	});
+
 	test('selected instance not set', async () => {
 		const [, nav] = await Promise.all([
 			fixture(visibilityFixture),

@@ -706,7 +706,8 @@ class CosmozDataNav extends hauntedPolymer(
 	_preload(index = this._preloadIdx) {
 		const items = this.items;
 
-		if (!Array.isArray(items) || items.length === 0) {
+		// the preload index can be out of bounds if the list got shorter
+		if (!Array.isArray(items) || index >= items.length) {
 			return;
 		}
 
